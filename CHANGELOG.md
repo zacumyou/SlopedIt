@@ -1,3 +1,9 @@
+# 1.1.3
+
+게임 1.7.0f1에서 데칼과 프롭을 지형 경사에 맞춰 다시 배치할 수 있습니다.
+
+Align decals and props to terrain slopes again on game version 1.7.0f1.
+
 # 1.1.2
 
 Added support for the reviewed November game build. Gameplay testing was not performed.
