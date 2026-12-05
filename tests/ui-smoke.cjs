@@ -19,11 +19,27 @@ global.window = { React,
   const snapTitle = () => null;
   const Original = props => React.createElement('section', props);
   const ToolButton = props => React.createElement('button', props);
-  let Section;
+  let Section, Panel, visibleHook;
   module.default({
-    get: (_, name) => name === 'Loc' ? { Toolbar: { SNAPPING_TITLE: snapTitle } } : name === 'ToolButton' ? ToolButton : { button: 'native-button' },
-    extend: (_, name, extend) => { assert.equal(name, 'Section'); Section = extend(Original); }
+    registry: new Map([["game-ui/game/data-binding/tool-bindings.ts", {isOverlaySnapOption: name => name === "ContourLines"}]]),
+    override: (_, name, hook) => { visibleHook = hook; },
+    get: (_, name) => name === "useToolOptionsVisible" ? () => false : name === "Section" ? Original : name === 'Loc' ? { Toolbar: { SNAPPING_TITLE: snapTitle } } : name === 'ToolButton' ? ToolButton : { button: 'native-button' },
+    extend: (_, name, extend) => { if (name === 'Section') Section = extend(Original); else if (name === 'MouseToolOptions') Panel = extend(Original); }
   });
+  const fallback = Panel({}).props.children[1].type;
+  values.availableSnapMask = 0;
+  assert.equal(visibleHook(), true);
+  assert.equal(fallback().type, Original);
+  values.snapOptionNames = ['ContourLines', 'SnapToGrid'];
+  values.availableSnapMask = 1;
+  assert.equal(fallback().type, Original);
+  values.availableSnapMask = 3;
+  assert.equal(fallback(), null);
+  values.availableSnapMask = 0;
+  values.Visible = false;
+  assert.equal(visibleHook(), false);
+  assert.equal(fallback(), null);
+  values.Visible = true;
   const nativeButton = React.createElement('button', { key: 'native' });
   const otherModButton = React.createElement('button', { key: 'other-mod' });
   const row = React.createElement('div', { className: 'native-row' }, nativeButton, otherModButton);

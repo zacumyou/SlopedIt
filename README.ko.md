@@ -2,7 +2,7 @@
 
 Automatically align new terrain decals to slopes in Cities: Skylines II, including the hover preview.
 
-**Release:** 1.1.3 · **Paradox Mods compatibility:** 1.7.0f1
+**Release:** 1.1.4 · **Paradox Mods compatibility:** 1.7.0f1
 
 I wanted to stamp decals onto hills. Tilting each one was shaving years off my life. Too much work. So I made a mod.
 
@@ -39,7 +39,7 @@ Official guidance: [Modding Toolchain](https://cs2.paradoxwikis.com/Modding_Tool
 
 시티즈: 스카이라인 II에서 새 지형 데칼을 경사에 맞춥니다. 배치 전 미리보기에도 적용됩니다.
 
-**버전:** 1.1.3 · **Paradox Mods 호환 표기:** 1.7.0f1
+**버전:** 1.1.4 · **Paradox Mods 호환 표기:** 1.7.0f1
 
 데칼을 경사면에 새기고 싶었습니다. 하나씩 기울이다 제 인생이 먼저 깎일 것 같았습니다. 귀찮아서 모드로 만들었습니다.
 

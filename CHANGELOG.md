@@ -1,3 +1,9 @@
+# 1.1.4
+
+Fixed a missing slope alignment toggle in Snapping on game version 1.7.0f1. Updated the thumbnail.
+
+게임 1.7.0f1에서 맞춤 항목의 경사 정렬 토글이 사라지던 문제를 수정했습니다. 썸네일을 교체했습니다.
+
 # 1.1.3
 
 게임 1.7.0f1에서 데칼과 프롭을 지형 경사에 맞춰 다시 배치할 수 있습니다.
